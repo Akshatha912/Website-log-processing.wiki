@@ -85,23 +85,7 @@ In the Athena query editor, run:
 CREATE DATABASE visitor_logs_db;
 Click "Run"
 
-C) Create a Table for Processed Logs
-CREATE EXTERNAL TABLE IF NOT EXISTS visitor_logs_db.logs (
-  timestamp DOUBLE,
-  user_id INT,
-  action STRING,
-  page STRING,
-  device STRING
-)
-ROW FORMAT SERDE 'org.openx.data.jsonserde.JsonSerDe'
-WITH SERDEPROPERTIES (
-  'serialization.format' = '1'
-) 
-LOCATION 's3://bucket_name/processed/'
-TBLPROPERTIES ('has_encrypted_data'='false');
-Click "Run"
-
-D) Query the Logs Using SQL - verification to get number of actions per page
+C) Query the Logs Using SQL - verification to get number of actions per page
 
 SELECT page, COUNT(*) AS page_views
 FROM visitor_logs_db.logs
